@@ -1,0 +1,20 @@
+# Entorno virtual y dependencias locales
+Lib/
+Include/
+Scripts/
+share/
+pyvenv.cfg
+
+# Cachés y compilados
+__pycache__/
+*.pyc
+*.pyo
+*.class
+
+# IDE / sistema
+.vs/
+.vscode/
+*.log
+
+# Build Java
+**/target/

@@ -1,0 +1,478 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+nav {
+    background-color: #ff00ff;
+    color: #00ff00;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    margin: 5px;
+    border: 5px solid #ffff00;
+    box-shadow: 0 0 20px #ff0000;
+    align-items: center;
+}
+
+.logo {
+    font-size: 32px;
+    font-family: 'Impact', 'Brush Script MT', cursive;
+    color: #ffff00;
+    text-shadow: 5px 5px 0 #ff0000, -5px -5px 0 #00ff00;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    color: #ff4500;
+    text-decoration: underline overline;
+    margin: 0 1rem;
+    font-weight: 900;
+    font-family: 'Comic Sans MS', 'Papyrus', fantasy;
+    font-size: 24px;
+    text-shadow: 3px 3px 0 #00ffff, -3px -3px 0 #ff69b4;
+    letter-spacing: 3px;
+}
+
+nav a:hover {
+    text-decoration: none;
+    color: #ffff00;
+    background-color: #8b00ff;
+    transform: rotate(5deg) scale(1.2);
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+body {
+    background: linear-gradient(45deg, #ff1493, #00ff7f, #1e90ff, #ffd700, #ff6347);
+    background-size: 400% 400%;
+    animation: gradientShift 2s ease infinite;
+    font-family: 'Times New Roman', 'Wingdings', serif;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.imagenes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 20px;
+    background-color: rgba(255, 0, 255, 0.7);
+    padding: 30px;
+    border: 10px dashed #00ff00;
+    transform: skew(-5deg);
+}
+
+.banner {
+    text-align: center;
+    background: radial-gradient(circle, #ff0080, #80ff00, #0080ff);
+    padding: 40px;
+    margin: 20px;
+    border: 8px solid #ffff00;
+    transform: rotate(-2deg);
+    animation: shake 2s infinite;
+}
+
+.banner h1 {
+    font-size: 48px;
+    font-family: 'Comic Sans MS', fantasy;
+    color: #ff4500;
+    text-shadow: 4px 4px 0 #00ffff, -4px -4px 0 #ff69b4;
+    margin-bottom: 10px;
+    animation: blink 1s infinite;
+}
+
+.banner p {
+    font-size: 28px;
+    font-family: 'Papyrus', fantasy;
+    color: #ffff00;
+    text-shadow: 3px 3px 0 #8b00ff;
+    font-weight: bold;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(-2deg) translateX(0); }
+    25% { transform: rotate(-2deg) translateX(-5px); }
+    75% { transform: rotate(-2deg) translateX(5px); }
+}
+
+.productos {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 20px;
+    flex-wrap: wrap;
+}
+
+.producto {
+    background: linear-gradient(135deg, #ff69b4, #00ff7f, #1e90ff);
+    border: 6px solid #ff4500;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    width: 300px;
+    transform: rotate(3deg);
+    box-shadow: 10px 10px 0 #8b00ff, -10px -10px 0 #ffff00;
+    animation: wobble 3s ease-in-out infinite;
+}
+
+.producto:nth-child(2) {
+    transform: rotate(-3deg);
+}
+
+.producto h3 {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 24px;
+    color: #ff0000;
+    text-shadow: 3px 3px 0 #00ffff;
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+.producto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 4px solid #ffff00;
+    border-radius: 10px;
+    filter: hue-rotate(180deg) saturate(3);
+
+    @media (max-width: 600px) {
+        height: 150px;
+        width: auto;
+    }
+}
+
+.precio-original {
+    font-size: 18px;
+    color: #666;
+    text-decoration: line-through;
+    font-family: 'Times New Roman', serif;
+}
+
+.precio-oferta {
+    font-size: 36px;
+    color: #ff4500;
+    font-family: 'Comic Sans MS', fantasy;
+    font-weight: 900;
+    text-shadow: 4px 4px 0 #00ff00;
+    margin: 10px 0;
+    animation: pulse 1s infinite;
+}
+
+.btn-comprar {
+    background: linear-gradient(45deg, #ff1493, #00ff00);
+    color: #ffff00;
+    border: 4px solid #8b00ff;
+    padding: 15px 25px;
+    font-size: 20px;
+    font-family: 'Impact', sans-serif;
+    border-radius: 15px;
+    cursor: pointer;
+    text-shadow: 2px 2px 0 #000;
+    transform: skew(-10deg);
+    animation: rainbow 2s linear infinite;
+}
+
+.btn-comprar:hover {
+    transform: skew(-10deg) scale(1.1) rotate(5deg);
+    animation: blink 0.3s infinite, rainbow 2s linear infinite;
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(3deg); }
+    33% { transform: rotate(-2deg); }
+    66% { transform: rotate(1deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes rainbow {
+    0% { background: linear-gradient(45deg, #ff1493, #00ff00); }
+    25% { background: linear-gradient(45deg, #00ff00, #1e90ff); }
+    50% { background: linear-gradient(45deg, #1e90ff, #ffd700); }
+    75% { background: linear-gradient(45deg, #ffd700, #ff6347); }
+    100% { background: linear-gradient(45deg, #ff6347, #ff1493); }
+}
+
+.popup-molesto {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: radial-gradient(circle, #ff0000, #ffff00);
+    border: 5px solid #00ff00;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: 'Comic Sans MS', fantasy;
+    font-size: 18px;
+    color: #8b00ff;
+    text-shadow: 2px 2px 0 #fff;
+    animation: bounce 1s infinite, blink 2s infinite;
+    z-index: 9999;
+    transform: rotate(-10deg);
+}
+
+/* RESPONSIVE DESIGN - TABLET */
+@media screen and (max-width: 1024px) {
+    .logo {
+        font-size: 24px;
+        text-shadow: 3px 3px 0 #ff0000, -3px -3px 0 #00ff00;
+    }
+    
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+        transform: skew(-3deg);
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    nav a {
+        font-size: 18px;
+        margin: 0 0.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .banner {
+        padding: 30px;
+        margin: 15px;
+        transform: rotate(-3deg);
+    }
+    
+    .banner h1 {
+        font-size: 36px;
+        text-shadow: 3px 3px 0 #00ffff, -3px -3px 0 #ff69b4;
+    }
+    
+    .banner p {
+        font-size: 22px;
+    }
+    
+    .productos {
+        gap: 20px;
+        margin: 30px 15px;
+    }
+    
+    .producto {
+        width: 250px;
+        padding: 20px;
+        transform: rotate(2deg);
+    }
+    
+    .producto:nth-child(2) {
+        transform: rotate(-2deg);
+    }
+    
+    .precio-oferta {
+        font-size: 28px;
+    }
+    
+    .btn-comprar {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+}
+
+/* RESPONSIVE DESIGN - MOBILE */
+@media screen and (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 10px;
+        margin: 2px;
+        transform: skew(-5deg);
+        border: 3px solid #ffff00;
+    }
+    
+    .logo {
+        font-size: 20px;
+        text-align: center;
+        margin-bottom: 10px;
+        transform: rotate(10deg);
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    nav a {
+        font-size: 14px;
+        margin: 5px;
+        letter-spacing: 1px;
+        padding: 8px;
+        background: linear-gradient(90deg, #ff00ff, #00ff00);
+        border-radius: 5px;
+        transform: skew(5deg);
+    }
+    
+    .banner {
+        padding: 20px;
+        margin: 10px;
+        transform: rotate(-5deg);
+        border: 4px solid #ffff00;
+    }
+    
+    .banner h1 {
+        font-size: 24px;
+        text-shadow: 2px 2px 0 #00ffff, -2px -2px 0 #ff69b4;
+        line-height: 1.2;
+    }
+    
+    .banner p {
+        font-size: 16px;
+        text-shadow: 2px 2px 0 #8b00ff;
+    }
+    
+    .productos {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        margin: 20px 10px;
+    }
+    
+    .producto {
+        width: 90%;
+        max-width: 300px;
+        padding: 15px;
+        transform: rotate(0deg);
+        box-shadow: 5px 5px 0 #8b00ff, -5px -5px 0 #ffff00;
+    }
+    
+    .producto:nth-child(odd) {
+        transform: rotate(2deg);
+    }
+    
+    .producto:nth-child(even) {
+        transform: rotate(-2deg);
+    }
+    
+    .producto h3 {
+        font-size: 18px;
+        text-shadow: 2px 2px 0 #00ffff;
+        margin: 10px 0;
+    }
+    
+    .producto img {
+        height: 150px;
+        border: 2px solid #ffff00;
+    }
+    
+    .precio-original {
+        font-size: 14px;
+    }
+    
+    .precio-oferta {
+        font-size: 24px;
+        text-shadow: 2px 2px 0 #00ff00;
+    }
+    
+    .btn-comprar {
+        font-size: 14px;
+        padding: 10px 15px;
+        transform: skew(-5deg);
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .popup-molesto {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        padding: 15px;
+        font-size: 14px;
+        text-align: center;
+        transform: rotate(-5deg);
+    }
+}
+
+/* RESPONSIVE DESIGN - SMALL MOBILE */
+@media screen and (max-width: 480px) {
+    .logo {
+        font-size: 16px;
+        animation: bounce 2s infinite, blink 1s infinite;
+    }
+    
+    nav a {
+        font-size: 12px;
+        padding: 6px;
+        margin: 3px;
+    }
+    
+    .banner {
+        padding: 15px;
+        margin: 5px;
+        transform: rotate(-8deg);
+    }
+    
+    .banner h1 {
+        font-size: 18px;
+        animation: blink 2s infinite, shake 1s infinite;
+    }
+    
+    .banner p {
+        font-size: 12px;
+    }
+    
+    .producto {
+        width: 95%;
+        padding: 10px;
+        border: 3px solid #ff4500;
+    }
+    
+    .producto h3 {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+    
+    .producto img {
+        height: 120px;
+    }
+    
+    .precio-oferta {
+        font-size: 20px;
+    }
+    
+    .btn-comprar {
+        font-size: 12px;
+        padding: 8px 12px;
+        border: 2px solid #8b00ff;
+    }
+    
+    .popup-molesto {
+        font-size: 12px;
+        padding: 10px;
+        border: 3px solid #00ff00;
+        animation: bounce 2s infinite, blink 1s infinite, shake 3s infinite;
+    }
+}
+
